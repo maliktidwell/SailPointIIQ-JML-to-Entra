@@ -1,0 +1,14 @@
+# Real token values and secrets
+tokens.properties
+*.secret
+*.pem
+*.key
+
+# Raw, unsanitized IdentityIQ exports
+*-raw.xml
+exports/
+
+# macOS / editors
+.DS_Store
+.vscode/
+*.swp

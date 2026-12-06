@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule name="Entra MailNickname From UPN" type="FieldValue" language="beanshell">
+  <Description>Create account policy: mailNickname = the generated UPN without the @domain. Runs the "Entra UPN Generator" rule itself, so the nickname always includes the same collision number (ben.carter2), with no dependency on field order.</Description>
+  <Source><![CDATA[
+import sailpoint.object.*;
+import java.util.*;
+
+if (identity == null) return null;
+
+Rule upnRule = context.getObjectByName(Rule.class, "Entra UPN Generator");
+if (upnRule == null) return null;
+
+Map args = new HashMap();
+args.put("identity", identity);
+Object upn = context.runRule(upnRule, args);
+if (upn == null) return null;
+
+String s = upn.toString();
+int at = s.indexOf("@");
+return at > 0 ? s.substring(0, at) : s;
+  ]]></Source>
+</Rule>

@@ -1,0 +1,578 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Configuration PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Configuration name="RapidSetupConfiguration">
+  <Attributes>
+    <Map>
+      <entry key="applications">
+        <value>
+          <Map>
+            <entry key="Entra ID">
+              <value>
+                <Map>
+                  <entry key="businessProcesses">
+                    <value>
+                      <Map>
+                        <entry key="joiner"/>
+                        <entry key="leaver">
+                          <value>
+                            <Map>
+                              <entry key="leaverConfigs">
+                                <value>
+                                  <Map>
+                                    <entry key="breakglass">
+                                      <value>
+                                        <Map>
+                                          <entry key="addComment" value="ignore"/>
+                                          <entry key="deleteAccount" value="ignore"/>
+                                          <entry key="disableAccount" value="ignore"/>
+                                          <entry key="entitlementException"/>
+                                          <entry key="removeEntitlements" value="ignore"/>
+                                          <entry key="scramblePassword" value="ignore"/>
+                                        </Map>
+                                      </value>
+                                    </entry>
+                                    <entry key="normal">
+                                      <value>
+                                        <Map>
+                                          <entry key="addComment" value="ignore"/>
+                                          <entry key="deleteAccount" value="ignore"/>
+                                          <entry key="disableAccount" value="immediate"/>
+                                          <entry key="entitlementException">
+                                            <value>
+                                              <List>
+                                                <Map>
+                                                  <entry key="operation" value="Equals"/>
+                                                  <entry key="property" value="groups"/>
+                                                  <entry key="value">
+                                                    <value>
+                                                      <List>
+                                                        <Map>
+                                                          <entry key="displayName" value="Members"/>
+                                                          <entry key="id" value="%%ENTRA_DYNAMIC_GROUP_MEMBERS_ID%%"/>
+                                                        </Map>
+                                                        <Map>
+                                                          <entry key="displayName" value="SC300-myDynamicGroup"/>
+                                                          <entry key="id" value="%%ENTRA_DYNAMIC_GROUP_1_ID%%"/>
+                                                        </Map>
+                                                        <Map>
+                                                          <entry key="displayName" value="SC300-myDynamicGroup-version2"/>
+                                                          <entry key="id" value="%%ENTRA_DYNAMIC_GROUP_2_ID%%"/>
+                                                        </Map>
+                                                      </List>
+                                                    </value>
+                                                  </entry>
+                                                </Map>
+                                              </List>
+                                            </value>
+                                          </entry>
+                                          <entry key="removeEntitlements" value="immediate"/>
+                                          <entry key="scramblePassword" value="ignore"/>
+                                        </Map>
+                                      </value>
+                                    </entry>
+                                  </Map>
+                                </value>
+                              </entry>
+                              <entry key="useRule">
+                                <value>
+                                  <Boolean/>
+                                </value>
+                              </entry>
+                            </Map>
+                          </value>
+                        </entry>
+                        <entry key="mover">
+                          <value>
+                            <Map>
+                              <entry key="moverCertAdditionalEntitlements">
+                                <value>
+                                  <Boolean>true</Boolean>
+                                </value>
+                              </entry>
+                            </Map>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                </Map>
+              </value>
+            </entry>
+            <entry key="HR Source">
+              <value>
+                <Map>
+                  <entry key="businessProcesses">
+                    <value>
+                      <Map>
+                        <entry key="joiner">
+                          <value>
+                            <Map>
+                              <entry key="isJoinerProducer">
+                                <value>
+                                  <Boolean>true</Boolean>
+                                </value>
+                              </entry>
+                            </Map>
+                          </value>
+                        </entry>
+                        <entry key="leaver">
+                          <value>
+                            <Map>
+                              <entry key="leaverConfigs">
+                                <value>
+                                  <Map>
+                                    <entry key="breakglass">
+                                      <value>
+                                        <Map>
+                                          <entry key="addComment" value="ignore"/>
+                                          <entry key="deleteAccount" value="ignore"/>
+                                          <entry key="disableAccount" value="ignore"/>
+                                          <entry key="entitlementException"/>
+                                          <entry key="removeEntitlements" value="ignore"/>
+                                          <entry key="scramblePassword" value="ignore"/>
+                                        </Map>
+                                      </value>
+                                    </entry>
+                                    <entry key="normal">
+                                      <value>
+                                        <Map>
+                                          <entry key="addComment" value="ignore"/>
+                                          <entry key="deleteAccount" value="ignore"/>
+                                          <entry key="disableAccount" value="ignore"/>
+                                          <entry key="entitlementException"/>
+                                          <entry key="removeEntitlements" value="ignore"/>
+                                          <entry key="scramblePassword" value="ignore"/>
+                                        </Map>
+                                      </value>
+                                    </entry>
+                                  </Map>
+                                </value>
+                              </entry>
+                              <entry key="useRule">
+                                <value>
+                                  <Boolean/>
+                                </value>
+                              </entry>
+                            </Map>
+                          </value>
+                        </entry>
+                        <entry key="mover"/>
+                      </Map>
+                    </value>
+                  </entry>
+                </Map>
+              </value>
+            </entry>
+          </Map>
+        </value>
+      </entry>
+      <entry key="birthright">
+        <value>
+          <Map>
+            <entry key="roleTypes">
+              <value>
+                <List>
+                  <String>rapidSetupBirthright</String>
+                </List>
+              </value>
+            </entry>
+          </Map>
+        </value>
+      </entry>
+      <entry key="businessProcesses">
+        <value>
+          <Map>
+            <entry key="joiner">
+              <value>
+                <Map>
+                  <entry key="autoJoinNewEmpty">
+                    <value>
+                      <Boolean/>
+                    </value>
+                  </entry>
+                  <entry key="email">
+                    <value>
+                      <Map>
+                        <entry key="joinerCompleted" value="Joiner Completed Notification"/>
+                        <entry key="joinerSendTemporaryPassword" value="Joiner Temporary Password Notification"/>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="enabled">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="label" value="identity_trigger_rapidsetup_process_joiner"/>
+                  <entry key="requireCorrelated">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="triggerFilter">
+                    <value>
+                      <Map>
+                        <entry key="group">
+                          <value>
+                            <Map>
+                              <entry key="booleanOperation" value="AND"/>
+                              <entry key="items">
+                                <value>
+                                  <List>
+                                    <Map>
+                                      <entry key="attributes">
+                                        <value>
+                                          <Map>
+                                            <entry key="attributeValue">
+                                              <value>
+                                                <Map>
+                                                  <entry key="operation" value="Equals"/>
+                                                  <entry key="property" value="type"/>
+                                                  <entry key="value" value="employee"/>
+                                                </Map>
+                                              </value>
+                                            </entry>
+                                            <entry key="coercedType" value="String"/>
+                                            <entry key="dataType" value="String"/>
+                                          </Map>
+                                        </value>
+                                      </entry>
+                                      <entry key="type" value="Attribute"/>
+                                    </Map>
+                                    <Map>
+                                      <entry key="attributes">
+                                        <value>
+                                          <Map>
+                                            <entry key="attributeValue">
+                                              <value>
+                                                <Map>
+                                                  <entry key="operation" value="Equals"/>
+                                                  <entry key="property" value="inactive"/>
+                                                  <entry key="value">
+                                                    <value>
+                                                      <Boolean/>
+                                                    </value>
+                                                  </entry>
+                                                </Map>
+                                              </value>
+                                            </entry>
+                                            <entry key="dataType" value="Boolean"/>
+                                          </Map>
+                                        </value>
+                                      </entry>
+                                      <entry key="type" value="Attribute"/>
+                                    </Map>
+                                  </List>
+                                </value>
+                              </entry>
+                              <entry key="type" value="Group"/>
+                            </Map>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="triggerWorkflow" value="Lifecycle Event - Joiner"/>
+                </Map>
+              </value>
+            </entry>
+            <entry key="leaver">
+              <value>
+                <Map>
+                  <entry key="email">
+                    <value>
+                      <Map>
+                        <entry key="leaverCompleted" value="Leaver Completed Notification"/>
+                        <entry key="ownershipReassignment" value="Leaver Ownership Reassignment Notification"/>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="enableRoleRemoval">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="enabled">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="label" value="identity_trigger_rapidsetup_process_leaver"/>
+                  <entry key="reassignArtifacts">
+                    <value>
+                      <Map>
+                        <entry key="enableReassignment">
+                          <value>
+                            <Boolean/>
+                          </value>
+                        </entry>
+                        <entry key="reassignArtifactTypes">
+                          <value>
+                            <List>
+                              <String>Application</String>
+                              <String>CertificationDefinition</String>
+                              <String>ManagedAttribute</String>
+                              <String>GroupDefinition</String>
+                              <String>Policy</String>
+                              <String>Bundle</String>
+                              <String>TaskDefinition</String>
+                              <String>WorkItem</String>
+                              <String>Identity</String>
+                            </List>
+                          </value>
+                        </entry>
+                        <entry key="reassignToManager">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="reassignIdentities">
+                    <value>
+                      <Map>
+                        <entry key="enableReassignment">
+                          <value>
+                            <Boolean/>
+                          </value>
+                        </entry>
+                        <entry key="reassignToManager">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="requireCorrelated">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="triggerFilter">
+                    <value>
+                      <Map>
+                        <entry key="group">
+                          <value>
+                            <Map>
+                              <entry key="booleanOperation" value="AND"/>
+                              <entry key="items">
+                                <value>
+                                  <List>
+                                    <Map>
+                                      <entry key="attributes">
+                                        <value>
+                                          <Map>
+                                            <entry key="attributeValue">
+                                              <value>
+                                                <Map>
+                                                  <entry key="operation" value="Equals"/>
+                                                  <entry key="property" value="inactive"/>
+                                                  <entry key="value">
+                                                    <value>
+                                                      <Boolean>true</Boolean>
+                                                    </value>
+                                                  </entry>
+                                                </Map>
+                                              </value>
+                                            </entry>
+                                            <entry key="dataType" value="Boolean"/>
+                                          </Map>
+                                        </value>
+                                      </entry>
+                                      <entry key="type" value="Attribute"/>
+                                    </Map>
+                                  </List>
+                                </value>
+                              </entry>
+                              <entry key="type" value="Group"/>
+                            </Map>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="triggerWorkflow" value="RapidSetup - Leaver"/>
+                </Map>
+              </value>
+            </entry>
+            <entry key="mover">
+              <value>
+                <Map>
+                  <entry key="certificationParams">
+                    <value>
+                      <Map>
+                        <entry key="backupCertifier" value="spadmin"/>
+                        <entry key="certificationEnabled">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                        <entry key="certificationOwner" value="spadmin"/>
+                        <entry key="enableCertificationStaging" value="false"/>
+                        <entry key="prevManagerIncluded">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="enabled">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="joinerEnabled">
+                    <value>
+                      <Boolean/>
+                    </value>
+                  </entry>
+                  <entry key="label" value="identity_trigger_rapidsetup_process_mover"/>
+                  <entry key="requireCorrelated">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="triggerFilter">
+                    <value>
+                      <Map>
+                        <entry key="group">
+                          <value>
+                            <Map>
+                              <entry key="booleanOperation" value="AND"/>
+                              <entry key="items">
+                                <value>
+                                  <List>
+                                    <Map>
+                                      <entry key="attributes">
+                                        <value>
+                                          <Map>
+                                            <entry key="attributeValue">
+                                              <value>
+                                                <Map>
+                                                  <entry key="operation" value="Changed"/>
+                                                  <entry key="property" value="department"/>
+                                                </Map>
+                                              </value>
+                                            </entry>
+                                            <entry key="coercedType" value="String"/>
+                                            <entry key="dataType" value="String"/>
+                                          </Map>
+                                        </value>
+                                      </entry>
+                                      <entry key="type" value="Attribute"/>
+                                    </Map>
+                                  </List>
+                                </value>
+                              </entry>
+                              <entry key="type" value="Group"/>
+                            </Map>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="triggerWorkflow" value="RapidSetup - Mover"/>
+                </Map>
+              </value>
+            </entry>
+            <entry key="terminate">
+              <value>
+                <Map>
+                  <entry key="email">
+                    <value>
+                      <Map>
+                        <entry key="ownershipReassignment" value="Terminate Ownership Reassignment Notification"/>
+                        <entry key="terminateCompleted" value="Terminate Completed Notification"/>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="enableRoleRemoval">
+                    <value>
+                      <Boolean>true</Boolean>
+                    </value>
+                  </entry>
+                  <entry key="enabled">
+                    <value>
+                      <Boolean/>
+                    </value>
+                  </entry>
+                  <entry key="label" value="identity_trigger_rapidsetup_process_leaver"/>
+                  <entry key="reassignArtifacts">
+                    <value>
+                      <Map>
+                        <entry key="enableReassignment">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                        <entry key="reassignArtifactTypes">
+                          <value>
+                            <List>
+                              <String>Application</String>
+                              <String>CertificationDefinition</String>
+                              <String>ManagedAttribute</String>
+                              <String>GroupDefinition</String>
+                              <String>Policy</String>
+                              <String>Bundle</String>
+                              <String>TaskDefinition</String>
+                              <String>WorkItem</String>
+                              <String>Identity</String>
+                            </List>
+                          </value>
+                        </entry>
+                        <entry key="reassignToManager">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="reassignIdentities">
+                    <value>
+                      <Map>
+                        <entry key="enableReassignment">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                        <entry key="reassignToManager">
+                          <value>
+                            <Boolean>true</Boolean>
+                          </value>
+                        </entry>
+                      </Map>
+                    </value>
+                  </entry>
+                  <entry key="triggerWorkflow" value="RapidSetup - Leaver"/>
+                </Map>
+              </value>
+            </entry>
+          </Map>
+        </value>
+      </entry>
+      <entry key="email">
+        <value>
+          <Map>
+            <entry key="altManager" value="RapidSetup No Manager"/>
+            <entry key="disableStaticManagerContent" value="false"/>
+            <entry key="errorNotificationWorkGroup" value="RapidSetup Error Notification"/>
+            <entry key="footerTemplate" value="RapidSetup-Email-GlobalFooter"/>
+            <entry key="headerTemplate" value="RapidSetup-Email-GlobalHeader"/>
+            <entry key="styleSheet" value="RapidSetup-Email-GlobalStyleSheet"/>
+          </Map>
+        </value>
+      </entry>
+      <entry key="workflow">
+        <value>
+          <Map>
+            <entry key="requester" value="spadmin"/>
+          </Map>
+        </value>
+      </entry>
+    </Map>
+  </Attributes>
+</Configuration>

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule name="Lab - Show Inactive On Identity View" language="beanshell">
+  <Description>
+    Adds "inactive" to UIConfig identityViewAttributes so it appears on every identity's details page.
+    Safe to run more than once: it does nothing if inactive is already listed. Returns the before and after values.
+  </Description>
+  <Source><![CDATA[
+import sailpoint.object.*;
+import java.util.*;
+
+String KEY = "identityViewAttributes";
+UIConfig ui = context.getObjectByName(UIConfig.class, "UIConfig");
+if (ui == null) return "UIConfig not found";
+
+String before = ui.getAttributes().getString(KEY);
+if (before == null) return "Entry " + KEY + " not found";
+
+List names = new ArrayList(Arrays.asList(before.split("\\s*,\\s*")));
+if (names.contains("inactive")) return "No change: inactive is already listed: " + before;
+
+names.add("inactive");
+StringBuilder after = new StringBuilder();
+for (int i = 0; i < names.size(); i++) {
+    if (i > 0) after.append(",");
+    after.append(names.get(i));
+}
+
+ui.getAttributes().put(KEY, after.toString());
+context.saveObject(ui);
+context.commitTransaction();
+return "Updated " + KEY + "\n  before: " + before + "\n  after:  " + after;
+]]></Source>
+</Rule>

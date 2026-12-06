@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE TaskDefinition PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<TaskDefinition name="Aggregate HR Source" type="AccountAggregation" executor="sailpoint.task.ResourceIdentityScan" resultAction="Rename">
+  <Attributes>
+    <Map>
+      <entry key="applications" value="HR Source"/>
+      <entry key="checkDeleted" value="true"/>
+    </Map>
+  </Attributes>
+  <Owner><Reference class="sailpoint.object.Identity" name="spadmin"/></Owner>
+  <Parent><Reference class="sailpoint.object.TaskDefinition" name="Account Aggregation"/></Parent>
+</TaskDefinition>

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Rule PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Rule name="Entra UPN Generator" type="FieldValue" language="beanshell">
+  <Description>Create account policy: builds first.last@domain for a new Entra account. If that UPN is already taken by an aggregated Entra account, tries first.last2, first.last3, ... until one is free.</Description>
+  <Source><![CDATA[
+import sailpoint.object.*;
+import java.util.*;
+
+String DOMAIN   = "%%ENTRA_TENANT_DOMAIN%%";   // token replaced at deploy time (see tokens.example.properties)
+String APP_NAME = "Entra ID";
+
+if (identity == null) return null;
+
+// 1. Build the base: first.last, lowercase, letters and digits only
+String first = identity.getFirstname() == null ? "" : identity.getFirstname();
+String last  = identity.getLastname()  == null ? "" : identity.getLastname();
+first = first.toLowerCase().replaceAll("[^a-z0-9]", "");
+last  = last.toLowerCase().replaceAll("[^a-z0-9]", "");
+String base = first + "." + last;
+if (first.length() == 0 || last.length() == 0) base = identity.getName();   // fallback: employee ID
+
+// 2. Collect UPNs already used by aggregated Entra accounts
+Set taken = new HashSet();
+QueryOptions qo = new QueryOptions();
+qo.addFilter(Filter.eq("application.name", APP_NAME));
+Iterator it = context.search(Link.class, qo);
+while (it.hasNext()) {
+    Link l = (Link) it.next();
+    Object upn = l.getAttribute("userPrincipalName");
+    if (upn != null) taken.add(upn.toString().toLowerCase());
+}
+sailpoint.tools.Util.flushIterator(it);
+
+// 3. First free candidate wins: base, base2, base3, ...
+String candidate = base + "@" + DOMAIN;
+int n = 2;
+while (taken.contains(candidate.toLowerCase())) {
+    candidate = base + n + "@" + DOMAIN;
+    n++;
+}
+return candidate;
+  ]]></Source>
+</Rule>
